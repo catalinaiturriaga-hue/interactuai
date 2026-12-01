@@ -79,7 +79,7 @@ def _texto_pagina(html: str) -> tuple[str, str]:
     cuerpo = re.sub(r"https://api\.uai\.cl\S*|getip=\S*|\b\d{1,3}(?:\.\d{1,3}){3}\b", "", cuerpo)
     cuerpo = re.sub(r"^(\|.*|ADMISION|[A-ZÁÉÍÓÚÑ ]{3,40}|Saber \+|Agenda aquí|Contáctanos|"
                     r"Chatear|Revisa aquí)$\n?", "", cuerpo, flags=re.M)
-    cuerpo = cuerpo.replace("[email protected]", "(correo indicado en el sitio oficial)")
+    cuerpo = re.sub(r"\[email\s+protected\]", "(correo indicado en el sitio oficial)", cuerpo)
     return titulo, cuerpo
 
 
