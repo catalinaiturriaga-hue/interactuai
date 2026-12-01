@@ -44,17 +44,26 @@ def cargar_conocimiento() -> BaseConocimiento:
 
 
 @st.cache_resource
+def _cliente_para(clave: str):
+    return anthropic.Anthropic(api_key=clave)
+
+
 def cliente_anthropic():
+    # La clave se lee en cada carga: si se agrega en Secrets después, se toma sin reiniciar.
     clave = secreto("ANTHROPIC_API_KEY")
-    return anthropic.Anthropic(api_key=clave) if clave else None
+    return _cliente_para(clave) if clave else None
 
 
 @st.cache_resource
-def registro():
+def _registro_para(sheet_id):
     try:
         return crear_registro(st.secrets)
     except Exception:
         return crear_registro({})
+
+
+def registro():
+    return _registro_para(secreto("SHEET_ID"))
 
 
 CTA_URL = secreto("CTA_URL", config.CTA_URL)
