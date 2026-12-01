@@ -1,0 +1,19 @@
+# Secretos y credenciales: nunca al repositorio
+.streamlit/secrets.toml
+.env
+*.json.key
+*service-account*.json
+credentials*.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Sistema
+.DS_Store
+Thumbs.db
