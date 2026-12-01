@@ -5,6 +5,10 @@
 *service-account*.json
 credentials*.json
 
+# Registros locales del modo prueba
+data/logs_local.csv
+data/leads_local.csv
+
 # Python
 __pycache__/
 *.pyc
